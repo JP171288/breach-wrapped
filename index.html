@@ -56,7 +56,8 @@ td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top
 a{color:inherit}
 .notes{font-size:13px;color:var(--muted)}
 .notes p{margin:8px 0 0;max-width:80ch}
-.state{margin:0;color:var(--muted)}
+.fold-sum{cursor:pointer;padding:10px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:18px;font-weight:600}
+.fold:not([open]) .fold-sum{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -104,11 +105,14 @@ a{color:inherit}
     <ol class="drivers" id="drivers"></ol>
   </section>
 
+  <details class="fold" open>
+  <summary class="fold-sum">Breakdown by industry, way in and day</summary>
   <section class="grid">
     <div class="card"><h2>Incidents by industry</h2><div class="bars" id="c-sector"></div></div>
     <div class="card"><h2>How attackers got in, as reported</h2><div class="bars" id="c-method"></div></div>
     <div class="card"><h2>Disclosures by day</h2><div class="bars" id="c-day"></div></div>
   </section>
+  </details>
 
   <section class="card">
     <h2>Every incident, with its source</h2>
