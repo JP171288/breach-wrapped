@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breach Wrapped</title>
+<meta name="description" content="Publicly reported cyber incidents worldwide, each linked to its source and backed by two or more independent reports.">
+<style>
+:root{--fg:#14121f;--muted:#5d5a6b;--bg:#faf9f7;--panel:#fff;--line:#e4e1ea;--bad:#b3261e;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{--fg:#f2f0f7;--muted:#aaa6b8;--bg:#121019;--panel:#1b1826;--line:#322e42;--bad:#ff8a80;--warn:#ffc46b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+.bw{max-width:1180px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:20px;min-width:0}
+.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.kicker{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:4px 0 8px;font-size:40px;line-height:1.05}
+.take{margin:0;max-width:70ch}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.filter{display:grid;gap:4px;font-size:12px;color:var(--muted)}
+select,.reset{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
+.reset{cursor:pointer}
+.heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.hero{border-radius:18px;padding:20px;min-height:150px;display:grid;align-content:space-between;gap:10px;color:#14121f;min-width:0}
+.hero-a{background:#ff4f8b}.hero-b{background:#c6f432}.hero-c{background:#6c4cff;color:#fff}.hero-d{background:#ff8a3d}
+.hero-k{margin:0;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.hero-v{margin:0;font-size:56px;line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.hero-v.words{font-size:32px;line-height:1.1}
+.hero-s{margin:0;font-size:13px}
+.band{background:#14121f;color:#fff;border-radius:18px;padding:14px 18px;display:grid;gap:10px;min-width:0}
+.band-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px}
+.band-title{margin:0;font-size:22px;line-height:1}
+.band-sub{margin:0;font-size:13px;color:#c9c6d6;max-width:46ch}
+.drivers{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.driver{border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center;min-width:0;background:#221f33}
+.driver-rank{font-size:34px;line-height:1;grid-row:span 3}
+.driver-name{font-size:17px;line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.driver-meta{font-size:13px;color:#c9c6d6}
+.track{height:5px;border-radius:4px;background:#3a3654;overflow:hidden}
+.fill{display:block;height:100%;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+h2{margin:0 0 12px;font-size:18px;font-weight:600}
+.bars{display:grid;gap:8px;min-height:60px;font-size:13px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 2ch;gap:8px;align-items:center}
+.bar-l{overflow-wrap:anywhere}
+.bar-t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar-f{display:block;height:100%;border-radius:7px}
+.bar-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.org{font-weight:600}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
+.pill-confirmed{color:var(--bad)}.pill-suspected{color:var(--warn)}
+a{color:inherit}
+.notes{font-size:13px;color:var(--muted)}
+.notes p{margin:8px 0 0;max-width:80ch}
+.state{margin:0;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="bw">
+  <header>
+    <p class="kicker">Cyberattacks in the headlines</p>
+    <h1 class="serif">Breach Wrapped</h1>
+    <p class="take" id="take">Loading incidents.</p>
+  </header>
+
+  <div class="filters">
+    <label class="filter">Region
+      <select id="f-uk"><option value="">Worldwide</option><option value="Yes">UK customers affected</option></select>
+    </label>
+    <label class="filter">Industry
+      <select id="f-sector"><option value="">All industries</option></select>
+    </label>
+    <label class="filter">Organisation size
+      <select id="f-size">
+        <option value="">All sizes</option>
+        <option value="Enterprise">Enterprise (10,000+ staff)</option>
+        <option value="Large">Large (1,000 to 9,999)</option>
+        <option value="Mid-size">Mid-size (250 to 999)</option>
+        <option value="Small">Small (under 250)</option>
+      </select>
+    </label>
+    <label class="filter">Status
+      <select id="f-status"><option value="">Confirmed and suspected</option><option value="Confirmed">Confirmed only</option><option value="Suspected">Suspected only</option></select>
+    </label>
+    <button type="button" class="reset" id="reset">Clear filters</button>
+  </div>
+
+  <section class="heroes">
+    <div class="hero hero-a"><p class="hero-k">Incidents</p><p class="hero-v serif" id="v-total">—</p><p class="hero-s" id="s-total"></p></div>
+    <div class="hero hero-b"><p class="hero-k">Via a supplier</p><p class="hero-v serif" id="v-tp">—</p><p class="hero-s" id="s-tp"></p></div>
+    <div class="hero hero-c"><p class="hero-k">Hardest-hit industry</p><p class="hero-v words serif" id="v-sector">—</p><p class="hero-s" id="s-sector"></p></div>
+    <div class="hero hero-d"><p class="hero-k">Busiest day</p><p class="hero-v words serif" id="v-day">—</p><p class="hero-s" id="s-day"></p></div>
+  </section>
+
+  <section class="band">
+    <div class="band-head">
+      <h2 class="band-title serif">Top drivers</h2>
+      <p class="band-sub" id="s-drivers"></p>
+    </div>
+    <ol class="drivers" id="drivers"></ol>
+  </section>
+
+  <section class="grid">
+    <div class="card"><h2>Incidents by industry</h2><div class="bars" id="c-sector"></div></div>
+    <div class="card"><h2>How attackers got in, as reported</h2><div class="bars" id="c-method"></div></div>
+    <div class="card"><h2>Disclosures by day</h2><div class="bars" id="c-day"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Every incident, with its source</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Size</th><th>Status</th><th>What happened</th><th>Source</th><th>Last checked</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="notes">
+    <summary>What counts, and how to read status and size</summary>
+    <p>Scope: publicly reported cyber incidents worldwide. The Region filter narrows the page to incidents that affect UK customers or UK operations, wherever the organisation is based. One row per organisation; brands under one owner are grouped.</p>
+    <p>Every incident shown here was found in at least two independent reports or in the organisation's own notice, and links to one of them.</p>
+    <p>Confirmed means the organisation itself has acknowledged an incident. Suspected means disruption or a claim has been reported but the organisation has not confirmed a breach.</p>
+    <p>Size bands are approximate, based on headcount, and are not taken from the linked sources.</p>
+    <p>This is a selection from public reporting, not a complete record of every breach. If something here is wrong, the linked source is the authority.</p>
+  </details>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] : (s || ''); };
+const TONES = ['#ff4f8b', '#c6f432', '#2fd3e6'];
+const BARS = ['#6c4cff', '#ff4f8b', '#ff8a3d', '#2fd3e6', '#7bb800', '#b05cff', '#e0457b', '#00a6a6'];
+let all = [];
+
+function count(rows, key) {
+  const m = new Map();
+  for (const r of rows) m.set(r[key], (m.get(r[key]) || 0) + 1);
+  return Array.from(m, ([k, n]) => ({k, n}));
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function bars(id, items, fmt) {
+  const box = $(id); box.replaceChildren();
+  if (!items.length) { box.textContent = 'No incidents match these filters.'; return; }
+  const max = Math.max(...items.map((r) => r.n));
+  items.forEach((r, i) => {
+    const row = el('div', 'bar');
+    const t = el('span', 'bar-t'); const f = el('span', 'bar-f');
+    f.style.width = (100 * r.n) / max + '%'; f.style.background = BARS[i % BARS.length]; t.append(f);
+    row.append(el('span', 'bar-l', fmt ? fmt(r.k) : r.k), t, el('span', 'bar-n', r.n));
+    box.append(row);
+  });
+}
+
+function render() {
+  const f = {uk: $('f-uk').value, sector: $('f-sector').value, size: $('f-size').value, status: $('f-status').value};
+  const rows = all.filter((r) => (!f.uk || r.uk === f.uk) && (!f.sector || r.sector === f.sector) && (!f.size || r.size === f.size) && (!f.status || r.status === f.status))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : String(a.org).localeCompare(String(b.org))));
+  const total = rows.length;
+  const confirmed = rows.filter((r) => r.status === 'Confirmed').length;
+  const tp = rows.filter((r) => r.method === 'Third-party supplier').length;
+  const sectors = count(rows, 'sector').sort((a, b) => b.n - a.n);
+  const methods = count(rows, 'method').sort((a, b) => b.n - a.n);
+  const days = count(rows, 'date').sort((a, b) => (a.k < b.k ? -1 : 1));
+  const busiest = days.slice().sort((a, b) => b.n - a.n || (a.k < b.k ? 1 : -1))[0];
+  const dates = rows.map((r) => r.date).sort();
+  const undisclosed = rows.filter((r) => r.method === 'Not disclosed').length;
+
+  $('take').textContent = total + ' publicly reported incidents match your filters, each backed by two or more independent sources.';
+  $('v-total').textContent = total;
+  $('s-total').textContent = total ? confirmed + ' confirmed, ' + (total - confirmed) + ' suspected. Disclosed ' + day(dates[0]) + ' to ' + day(dates[dates.length - 1]) + '.' : '';
+  $('v-tp').textContent = total ? Math.round((100 * tp) / total) + '%' : '—';
+  $('s-tp').textContent = tp + ' incidents came through a third-party supplier, not the organisation\u2019s own systems.';
+  $('v-sector').textContent = sectors[0] ? sectors[0].k : '—';
+  $('s-sector').textContent = sectors[0] ? sectors[0].n + ' incidents.' : '';
+  $('v-day').textContent = busiest ? day(busiest.k) : '—';
+  $('s-day').textContent = busiest ? busiest.n + ' disclosures in one day.' : '';
+
+  $('s-drivers').textContent = 'How attackers got in, where it has been made public. ' + undisclosed + ' incidents have not said.';
+  const top = methods.filter((m) => m.k !== 'Not disclosed').slice(0, 3);
+  const list = $('drivers'); list.replaceChildren();
+  if (!top.length) list.append(el('li', null, '—'));
+  top.forEach((m, i) => {
+    const li = el('li', 'driver');
+    const rank = el('span', 'driver-rank serif', '0' + (i + 1)); rank.style.color = TONES[i];
+    const track = el('span', 'track'); const fill = el('span', 'fill');
+    fill.style.width = (100 * m.n) / top[0].n + '%'; fill.style.background = TONES[i]; track.append(fill);
+    li.append(rank, el('span', 'driver-name', m.k), track,
+      el('span', 'driver-meta', m.n + (m.n === 1 ? ' incident, ' : ' incidents, ') + Math.round((100 * m.n) / total) + '% of those shown'));
+    list.append(li);
+  });
+
+  bars('c-sector', sectors);
+  bars('c-method', methods);
+  bars('c-day', days, day);
+
+  const tb = $('rows'); tb.replaceChildren();
+  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
+  for (const r of rows) {
+    const tr = el('tr');
+    const d = el('td', null, day(r.date)); d.style.whiteSpace = 'nowrap';
+    const st = el('td'); st.append(el('span', 'pill ' + (r.status === 'Confirmed' ? 'pill-confirmed' : 'pill-suspected'), r.status));
+    const src = el('td'); const url = String(r.source_url || '');
+    if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, r.source_name || 'Source'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
+    else src.textContent = r.source_name || '';
+    const ck = el('td', null, day(r.checked)); ck.style.whiteSpace = 'nowrap';
+    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), el('td', null, r.size), st, el('td', null, r.detail), src, ck);
+    tb.append(tr);
+  }
+}
+
+fetch('incidents.json', {cache: 'no-store'})
+  .then((res) => { if (!res.ok) throw new Error('load'); return res.json(); })
+  .then((data) => {
+    all = Array.isArray(data) ? data : [];
+    const sel = $('f-sector');
+    Array.from(new Set(all.map((r) => r.sector))).sort().forEach((s) => sel.append(new Option(s)));
+    ['f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => $(id).addEventListener('change', render));
+    $('reset').addEventListener('click', () => { ['f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => { $(id).value = ''; }); render(); });
+    render();
+  })
+  .catch(() => { $('take').textContent = 'The incident list could not load. Try again shortly.'; });
+</script>
+</body>
+</html>
