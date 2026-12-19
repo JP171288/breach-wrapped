@@ -55,7 +55,42 @@ h2{margin:0 0 12px;font-size:18px;font-weight:600}
 .fchips:empty{display:none}
 .fchip{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:0;background:#6c4cff;color:#fff;cursor:pointer}
 .more-rows{margin-top:12px}
-table{border-collapse:collapse;width:100%;min-width:940px;font-size:13px}
+.panel{border:2px solid #6c4cff}
+.cta{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#6c4cff;color:#fff;font-weight:600}
+.panel-head{display:flex;justify-content:space-between;align-items:start;gap:14px}
+.lead{border-radius:14px;padding:14px 16px;background:#6c4cff;color:#fff;margin:12px 0 16px}
+.lead-k{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.lead-v{margin:4px 0 6px;font-size:26px;line-height:1.15}
+.lead-s{margin:0;font-size:13px}
+.h3{margin:16px 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px;align-content:start;min-width:0}
+.step-unknown{border-style:dashed;border-width:2px}
+.step-lead{border:2px solid #6c4cff}
+.step-k{margin:0;font-size:12px;color:var(--muted);font-weight:600}
+.step-v{margin:0;font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.step-d{margin:0;font-size:13px}
+.step-d:empty{display:none}
+.qs{margin:0;padding-left:20px;display:grid;gap:8px}
+.orgbtn{font:inherit;font-weight:600;background:#6c4cff;border:0;padding:5px 12px;border-radius:999px;color:#fff;cursor:pointer;text-align:left}
+.orgbtn::after{content:"  \2192"}
+.orgbtn:hover{background:#5236e0}
+.list-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.search{font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);flex:1;min-width:200px;max-width:340px}
+.sortbtn{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.sortbtn::after{content:" \2195";opacity:.5}
+.sort-asc .sortbtn::after{content:" \25B2";opacity:1}
+.sort-desc .sortbtn::after{content:" \25BC";opacity:1}
+.st{font-size:11px;font-weight:600;margin-top:3px}
+.st-c{color:var(--bad)}
+.st-s{color:var(--warn)}
+.sub{font-size:11px;font-weight:400;color:var(--muted);margin-top:4px}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clamp.open{display:block}
+.morebtn{font:inherit;font-size:11px;background:none;border:0;padding:0;margin-top:3px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.dchip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin:0 4px 4px 0;border:1px solid var(--line)}
+.dchip-s{border-color:var(--bad);color:var(--bad);font-weight:600}
+table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed;font-size:13px}
 th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:1;background:var(--panel)}
 td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .org{font-weight:600}
@@ -139,12 +174,40 @@ a{color:inherit}
   </section>
   </details>
 
+  <section class="card panel" id="panel" hidden>
+    <div class="panel-head">
+      <div><p class="kicker">Incident summary</p><h2 id="p-org" style="margin:2px 0 0"></h2></div>
+      <button type="button" class="reset" id="p-close">Close</button>
+    </div>
+    <div class="lead">
+      <p class="lead-k">The question it raises</p>
+      <p class="lead-v serif" id="p-lead"></p>
+      <p class="lead-s" id="p-why"></p>
+    </div>
+    <h3 class="h3">Attack path, from the public report</h3>
+    <ol class="path">
+      <li class="step" id="p-step-in"><p class="step-k">1. Way in</p><p class="step-v" id="p-method"></p></li>
+      <li class="step"><p class="step-k">2. What it was</p><p class="step-v" id="p-type"></p></li>
+      <li class="step" id="p-step-data"><p class="step-k">3. What was affected</p><p class="step-d" id="p-detail"></p><p class="step-d" id="p-data"></p></li>
+      <li class="step"><p class="step-k">4. Where it stands</p><p class="step-v" id="p-status"></p><p class="step-d" id="p-stand"></p><p class="step-d" id="p-src"></p></li>
+    </ol>
+    <p class="small">Dashed box: not made public. Violet outline: the step that matters most here.</p>
+    <h3 class="h3">Questions worth asking in your own organisation</h3>
+    <ol class="qs" id="p-qs"></ol>
+    <p class="small">A summary built from the linked public report. The questions are general prompts, not advice, and nothing here suggests how the incident could have been prevented.</p>
+  </section>
+
   <section class="card">
-    <h2>Every incident, with its source</h2>
+    <p class="cta">Select any organisation for a summary of what happened, the attack path and the questions it raises.</p>
+    <div class="list-head">
+      <h2 style="margin:0">Every incident, with its source</h2>
+      <input type="search" class="search" id="q" placeholder="Search organisations" aria-label="Search organisations">
+    </div>
     <p class="small" id="s-rows" style="margin:0 0 10px"></p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Status</th><th>What happened</th><th>Data exposed</th><th>Source</th></tr></thead>
+        <colgroup><col style="width:11%"><col style="width:22%"><col style="width:31%"><col style="width:24%"><col style="width:12%"></colgroup>
+        <thead><tr><th><button type="button" class="sortbtn" data-sort="date">Disclosed</button></th><th><button type="button" class="sortbtn" data-sort="org">Organisation</button></th><th>What happened</th><th>Data exposed</th><th>Source</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -170,7 +233,10 @@ const TONES = ['#ff4f8b', '#c6f432', '#2fd3e6'];
 const BARS = ['#6c4cff', '#ff4f8b', '#ff8a3d', '#2fd3e6', '#7bb800', '#b05cff', '#e0457b', '#00a6a6'];
 let all = [];
 let shown = 25;
-const FILTERS = [['uk', 'f-uk', 'Region'], ['month', 'f-month', 'Period'], ['sector', 'f-sector', 'Industry'], ['size', 'f-size', 'Size'], ['status', 'f-status', 'Status']];
+let sortKey = 'date';
+let sortDir = -1;
+const SENSITIVE = new Set(['Passwords', 'National Insurance numbers', 'Social Security numbers', 'Passport numbers', 'Driving licences', "Driver's licenses", 'Government issued IDs', 'Partial government issued IDs', 'Payment card data', 'Partial credit card data', 'Bank account numbers', 'Health data', 'Personal health data', 'Health insurance information', 'Biometric data', 'Financial information', 'Tax records']);
+const FILTERS = [['q', 'q', 'Search'], ['uk', 'f-uk', 'Region'], ['month', 'f-month', 'Period'], ['sector', 'f-sector', 'Industry'], ['size', 'f-size', 'Size'], ['status', 'f-status', 'Status']];
 
 function count(rows, key) {
   const m = new Map();
@@ -192,6 +258,29 @@ function bars(id, items, fmt) {
   });
 }
 
+const INSIGHTS = {"Third-party supplier": {"lead": "Which of your suppliers could put you in this headline?", "why": "The organisation's own systems were not the way in. A supplier holding its data was. Supplier risk, and where sensitive data ends up, matter as much as an organisation's own defences.", "qs": ["Which suppliers hold your customer data, and how would you know if one of them was compromised?", "If a trusted supplier's mailbox was taken over, would your people spot a fraudulent request sent from it?", "Do you know where your most sensitive data sits and who it is shared with?"]}, "Extortion group claim": {"lead": "If a group claimed your data tomorrow, could you prove what they have?", "why": "A criminal group says it took data. Whether or not the claim holds, the pressure comes from what could leave the organisation and how quickly it can tell what was taken.", "qs": ["If an attacker signed in with a valid login today, what data could they reach and take?", "How quickly could you tell what left the business, and from which accounts?", "How would you spot an employee account behaving unlike its owner?"]}, "Ransomware": {"lead": "What could be taken before anything is encrypted?", "why": "A ransomware group is behind this one. The damage often starts with data being taken before any systems are locked.", "qs": ["How far could an attacker move with one compromised identity?", "What data could be taken before you noticed anything was wrong?", "How quickly could you tell what left the business?"]}, "Phishing": {"lead": "One convincing message was enough. Would yours get through?", "why": "The way in was a message that fooled someone. One convincing email or chat message can be enough.", "qs": ["Which of your people are targeted most, and how do you know?", "What happens after someone clicks: how far can the attacker get?", "How do you change the behaviour of the people who are tricked most often?"]}, "Social engineering": {"lead": "Would your people spot the same approach?", "why": "Someone was persuaded to help the attacker, so technical controls alone would not have stopped it.", "qs": ["Would your help desk or staff spot a convincing request from someone pretending to be a colleague or supplier?", "Which of your people are targeted most, and how do you know?", "If one person was fooled, how far could the attacker get?"]}, "Stolen credentials": {"lead": "They logged in. Would you notice?", "why": "A valid login was the way in, which makes the activity hard to tell apart from normal use.", "qs": ["How would you spot an account behaving unlike its owner?", "Which suppliers and service accounts hold logins into your systems?", "With one stolen login, what data could an attacker reach and take?"]}, "Exploited vulnerability": {"lead": "A known flaw was the way in. How fast would you have seen it being used?", "why": "Attackers used a software flaw rather than a person. The gap between a flaw becoming known and being fixed is the window they work in.", "qs": ["How would you know a flaw was being exploited before the patch was in?", "What sensitive data sits behind your internet-facing systems?", "How quickly could you tell what an attacker reached?"]}, "Malware": {"lead": "Malware reached a system that mattered. How did it get there?", "why": "Malicious code ran where it should not have. Public reports do not always say how it arrived.", "qs": ["How does malware most often reach your environment today?", "What would it be able to reach once it ran?", "How quickly would you know?"]}, "Insider": {"lead": "The risk was already inside. Would you have seen it?", "why": "Someone with legitimate access was involved, so defences at the edge of the network did not help.", "qs": ["How do you spot risky behaviour by people who are allowed in?", "What data can leave by email, cloud or endpoint without anyone noticing?", "How quickly could you investigate one user end to end?"]}, "Misconfiguration": {"lead": "Nobody broke in. The door was open.", "why": "A setting, not an attacker breaking in, created the exposure.", "qs": ["Do you know where your sensitive data sits and who can reach it?", "How would you find an exposed store or over-permissioned account today?", "Who owns fixing it when you do?"]}, "Denial of service": {"lead": "Availability was the target, not data.", "why": "Services were knocked offline rather than data taken. The impact is on availability and customer trust.", "qs": ["How did you fare the last time a customer-facing service went down?", "What would customers be told, and how fast?", "Where else do you feel exposed?"]}, "Not disclosed": {"lead": "If this were you tomorrow, how fast could you say what was taken?", "why": "The organisation has not said how the attacker got in, so the cause should not be assumed.", "qs": ["If this were you tomorrow, how quickly could you tell customers exactly what data was accessed?", "Which of your people are targeted most, and what protects them across email and collaboration tools?", "If one employee's login was stolen, how far could an attacker get?"]}, "Other": {"lead": "Could this have happened to you in the same way?", "why": "The public reports describe the impact, but the cause does not fit a common pattern.", "qs": ["Could this have happened to you in the same way?", "How quickly would you have known, and what would you have told customers?", "Where do your people and your data feel most exposed today?"]}};
+function openPanel(r) {
+  const m = INSIGHTS[r.method] || INSIGHTS.Other;
+  const unknown = r.method === 'Not disclosed';
+  $('p-org').textContent = r.org;
+  $('p-lead').textContent = m.lead;
+  $('p-why').textContent = m.why;
+  $('p-method').textContent = r.method;
+  $('p-type').textContent = r.type;
+  $('p-detail').textContent = r.detail;
+  const types = String(r.data_exposed || '').split(';').map((t) => t.trim()).filter(Boolean).join(', ');
+  $('p-data').textContent = !types ? '' : r.hibp_name ? 'Have I Been Pwned lists ' + Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts. Exposed: ' + types + '.' : 'Exposed, per public reports: ' + types + '.';
+  $('p-status').textContent = r.status === 'Confirmed' ? 'Confirmed by the organisation' : 'Suspected, not confirmed';
+  $('p-stand').textContent = 'Disclosed ' + day(r.date) + '.' + (r.checked ? ' Last checked ' + day(r.checked) + '.' : '');
+  const src = $('p-src'); src.replaceChildren(); const url = String(r.source_url || '');
+  if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, 'Source: ' + (r.source_name || 'report')); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
+  $('p-step-in').classList.toggle('step-unknown', unknown);
+  $('p-step-in').classList.toggle('step-lead', !unknown);
+  $('p-step-data').classList.toggle('step-lead', unknown);
+  const qs = $('p-qs'); qs.replaceChildren(...m.qs.map((q) => el('li', null, q)));
+  $('panel').hidden = false;
+  $('panel').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
 function exposedCell(r) {
   if (!r.data_exposed) { const td = el('td', null, 'Not stated publicly'); td.style.color = 'var(--muted)'; return td; }
   const td = el('td', null, String(r.data_exposed).split(';').map((x) => x.trim()).filter(Boolean).join(', '));
@@ -200,8 +289,8 @@ function exposedCell(r) {
 }
 
 function render() {
-  const f = {month: $('f-month').value, uk: $('f-uk').value, sector: $('f-sector').value, size: $('f-size').value, status: $('f-status').value};
-  const rows = all.filter((r) => (!f.uk || r.uk === f.uk) && (!f.month || String(r.date).startsWith(f.month)) && (!f.sector || r.sector === f.sector) && (!f.size || r.size === f.size) && (!f.status || r.status === f.status))
+  const f = {q: $('q').value.trim().toLowerCase(), month: $('f-month').value, uk: $('f-uk').value, sector: $('f-sector').value, size: $('f-size').value, status: $('f-status').value};
+  const rows = all.filter((r) => (!f.uk || r.uk === f.uk) && (!f.q || String(r.org).toLowerCase().includes(f.q)) && (!f.month || String(r.date).startsWith(f.month)) && (!f.sector || r.sector === f.sector) && (!f.size || r.size === f.size) && (!f.status || r.status === f.status))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : String(a.org).localeCompare(String(b.org))));
   const total = rows.length;
   const confirmed = rows.filter((r) => r.status === 'Confirmed').length;
@@ -247,27 +336,55 @@ function render() {
   const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, ' where it lists the breach.');
 
   const tb = $('rows'); tb.replaceChildren();
-  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 8; tr.append(td); tb.append(tr); }
   const checks = rows.map((r) => r.checked).filter(Boolean).sort();
-  $('s-rows').textContent = 'Showing ' + Math.min(shown, total) + ' of ' + total + ', newest first.' + (checks.length ? ' Rows last checked between ' + day(checks[0]) + ' and ' + day(checks[checks.length - 1]) + '.' : '');
+  $('s-rows').textContent = 'Showing ' + Math.min(shown, total) + ' of ' + total + '. Select a column heading to sort.' + (checks.length ? ' Rows last checked between ' + day(checks[0]) + ' and ' + day(checks[checks.length - 1]) + '.' : '');
   $('more-rows').hidden = total <= shown;
   const chips = $('chips'); chips.replaceChildren();
   for (const [k, id, label] of FILTERS) {
-    const v = $(id).value;
+    const v = $(id).value.trim();
     if (!v) continue;
     const b = el('button', 'fchip', label + ': ' + (k === 'uk' ? 'UK customers affected' : k === 'month' ? day(v) : v) + '  \u00d7');
     b.type = 'button'; b.setAttribute('aria-label', 'Remove filter: ' + label);
     b.addEventListener('click', () => { $(id).value = ''; render(); });
     chips.append(b);
   }
-  for (const r of rows.slice(0, shown)) {
+  document.querySelectorAll('.sortbtn').forEach((b) => {
+    const th = b.closest('th'); const on = b.dataset.sort === sortKey;
+    th.classList.toggle('sort-asc', on && sortDir === 1);
+    th.classList.toggle('sort-desc', on && sortDir === -1);
+    th.setAttribute('aria-sort', on ? (sortDir === 1 ? 'ascending' : 'descending') : 'none');
+  });
+  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 5; tr.append(td); tb.append(tr); }
+  const ordered = rows.slice().sort((a, b) => (sortKey === 'org'
+    ? sortDir * String(a.org).localeCompare(String(b.org))
+    : sortDir * (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)) || String(a.org).localeCompare(String(b.org)));
+  for (const r of ordered.slice(0, shown)) {
     const tr = el('tr');
     const d = el('td', null, day(r.date)); d.style.whiteSpace = 'nowrap';
-    const st = el('td'); st.append(el('span', 'pill ' + (r.status === 'Confirmed' ? 'pill-confirmed' : 'pill-suspected'), r.status));
+    d.append(el('div', 'st ' + (r.status === 'Confirmed' ? 'st-c' : 'st-s'), r.status));
+    const o = el('td', 'org');
+    const ob = el('button', 'orgbtn', r.org); ob.type = 'button'; ob.addEventListener('click', () => openPanel(r)); o.append(ob);
+    o.append(el('div', 'sub', [r.country, r.sector].filter(Boolean).join(' \u00b7 ')));
+    const w = el('td');
+    const text = el('div', 'clamp', r.detail);
+    w.append(text);
+    if (String(r.detail || '').length > 110) {
+      const m = el('button', 'morebtn', 'more'); m.type = 'button';
+      m.addEventListener('click', () => { const open = text.classList.toggle('open'); m.textContent = open ? 'less' : 'more'; });
+      w.append(m);
+    }
+    const x = el('td');
+    const types = String(r.data_exposed || '').split(';').map((t) => t.trim()).filter(Boolean);
+    if (!types.length) { const n = el('span', null, 'Not stated publicly'); n.style.color = 'var(--muted)'; x.append(n); }
+    else {
+      types.sort((a, b) => (SENSITIVE.has(b) ? 1 : 0) - (SENSITIVE.has(a) ? 1 : 0) || a.localeCompare(b));
+      for (const t of types) x.append(el('span', 'dchip' + (SENSITIVE.has(t) ? ' dchip-s' : ''), t));
+      x.append(el('div', 'small', r.hibp_name ? Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts, per Have I Been Pwned' : 'Source: public reports'));
+    }
     const src = el('td'); const url = String(r.source_url || '');
     if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, r.source_name || 'Source'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
     else src.textContent = r.source_name || '';
-    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), st, el('td', null, r.detail), exposedCell(r), src);
+    tr.append(d, o, w, x, src);
     tb.append(tr);
   }
 }
@@ -280,7 +397,10 @@ fetch('incidents.json', {cache: 'no-store'})
     Array.from(new Set(all.map((r) => r.sector))).sort().forEach((s) => sel.append(new Option(s)));
     ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => $(id).addEventListener('change', render));
     $('more-rows').addEventListener('click', () => { shown += 25; render(); });
-    $('reset').addEventListener('click', () => { ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => { $(id).value = ''; }); render(); });
+    $('p-close').addEventListener('click', () => { $('panel').hidden = true; });
+    $('q').addEventListener('input', () => { shown = 25; render(); });
+    document.querySelectorAll('.sortbtn').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'date' ? -1 : 1; } render(); }));
+    $('reset').addEventListener('click', () => { $('q').value = ''; shown = 25; ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => { $(id).value = ''; }); render(); });
     render();
   })
   .catch(() => { $('take').textContent = 'The incident list could not load. Try again shortly.'; });
