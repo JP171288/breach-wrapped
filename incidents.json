@@ -14,7 +14,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
+ },
+ {
+  "id": "betterment",
+  "org": "Betterment",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Financial services",
+  "size": "Mid-size",
+  "date": "2026-01-10",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Social engineering",
+  "detail": "A fake crypto notice was sent to customers after social engineering. About 1.4 million accounts appeared in leaked data; the company says no accounts or passwords were compromised.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "Betterment",
+  "hibp_accounts": 1435174,
+  "data_exposed": "Dates of birth; Device information; Email addresses; Employers; Geographic locations; Job titles; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "under-armour",
@@ -31,7 +54,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "UnderArmour",
+  "hibp_accounts": 72742892,
+  "data_exposed": "Dates of birth; Email addresses; Genders; Geographic locations; Names; Purchases"
+ },
+ {
+  "id": "panera-bread",
+  "org": "Panera Bread",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Hospitality",
+  "size": "Enterprise",
+  "date": "2026-02-02",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Not disclosed",
+  "detail": "Contact information for about 5.1 million accounts leaked after a failed extortion attempt.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "PaneraBread",
+  "hibp_accounts": 5112502,
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "trizetto",
@@ -48,7 +94,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "odido",
@@ -65,7 +114,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "Odido",
+  "hibp_accounts": 6077025,
+  "data_exposed": "Bank account numbers; Customer service records; Dates of birth; Driver's licenses; Email addresses; Genders; Government issued IDs; Names; Passport numbers; Phone numbers; Physical addresses"
+ },
+ {
+  "id": "figure",
+  "org": "Figure",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Financial services",
+  "size": "Mid-size",
+  "date": "2026-02-18",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Social engineering",
+  "detail": "An employee was socially engineered, exposing about 967,000 email addresses.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "Figure",
+  "hibp_accounts": 967178,
+  "data_exposed": "Dates of birth; Email addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "stryker",
@@ -82,7 +154,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "companies-house",
@@ -99,7 +174,30 @@
   "source_name": "One Compliance",
   "source_url": "https://www.onecompliance.co.uk/post/major-uk-cyber-attacks-and-data-breaches-in-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
+ },
+ {
+  "id": "aura",
+  "org": "Aura",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Technology",
+  "size": "Mid-size",
+  "date": "2026-03-18",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Social engineering",
+  "detail": "Voice phishing of an employee exposed nearly 900,000 records, mostly a marketing list of names and emails.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "Aura",
+  "hibp_accounts": 903080,
+  "data_exposed": "Customer service records; Email addresses; IP addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "medtronic",
@@ -116,7 +214,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "mcgraw-hill",
@@ -133,7 +234,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "McGraw Hill",
+  "hibp_accounts": 13500136,
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "france-titres",
@@ -150,7 +254,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
+ },
+ {
+  "id": "adt",
+  "org": "ADT",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Consumer services",
+  "size": "Enterprise",
+  "date": "2026-04-24",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Not disclosed",
+  "detail": "Mostly names, phone numbers and addresses exposed, about 5.5 million per Have I Been Pwned.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "ADT",
+  "hibp_accounts": 5488888,
+  "data_exposed": "Dates of birth; Email addresses; Names; Partial government issued IDs; Phone numbers; Physical addresses"
  },
  {
   "id": "west-pharmaceutical",
@@ -167,7 +294,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "instructure-canvas",
@@ -184,7 +314,10 @@
   "source_name": "One Compliance",
   "source_url": "https://www.onecompliance.co.uk/post/major-uk-cyber-attacks-and-data-breaches-in-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "charter-communications",
@@ -201,7 +334,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "Charter",
+  "hibp_accounts": 4851517,
+  "data_exposed": "Email addresses; Job titles; Names; Phone numbers; Physical addresses"
+ },
+ {
+  "id": "carnival",
+  "org": "Carnival Corporation",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Travel",
+  "size": "Enterprise",
+  "date": "2026-05-27",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Social engineering",
+  "detail": "Unauthorised activity on an employee account after social engineering led to notifications to about 6 million customers.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "Carnival",
+  "hibp_accounts": 7531359,
+  "data_exposed": "Dates of birth; Email addresses; Genders; Geographic locations; Loyalty program details; Names; Salutations"
  },
  {
   "id": "kddi",
@@ -218,7 +374,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "klue",
@@ -235,7 +394,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "kyushu-electric",
@@ -252,7 +414,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "texas-parks-wildlife",
@@ -269,7 +434,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "dentaquest",
@@ -286,7 +454,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "DentaQuest",
+  "hibp_accounts": 2553599,
+  "data_exposed": "Dates of birth; Email addresses; Genders; Government issued IDs; Health insurance information; Names; Phone numbers; Physical addresses"
+ },
+ {
+  "id": "university-of-nottingham",
+  "org": "University of Nottingham",
+  "country": "United Kingdom",
+  "uk": "Yes",
+  "sector": "Education",
+  "size": "Large",
+  "date": "2026-06-09",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Exploited vulnerability",
+  "detail": "Significant student record data accessed through an Oracle WebLogic vulnerability.",
+  "source_name": "Stingrai",
+  "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "UniversityOfNottingham",
+  "hibp_accounts": 454635,
+  "data_exposed": "Academic records; Citizenship statuses; Dates of birth; Disabilities; Email addresses; Ethnicities; Genders; IP addresses; Names; Passport numbers; Phone numbers; Physical addresses; Purchases; Salutations; Usernames"
  },
  {
   "id": "aesto-health",
@@ -303,7 +494,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "chick-fil-a",
@@ -320,7 +514,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "suno",
@@ -337,7 +534,10 @@
   "source_name": "Tamara News",
   "source_url": "https://tamaranews.com/2026/09/16/biggest-data-breaches-of-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "Suno",
+  "hibp_accounts": 55282226,
+  "data_exposed": "Email addresses; Names; Partial credit card data; Phone numbers; Physical addresses; Purchases"
  },
  {
   "id": "assuranceamerica",
@@ -354,7 +554,30 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
+ },
+ {
+  "id": "ringcentral",
+  "org": "RingCentral",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Technology",
+  "size": "Large",
+  "date": "2026-07-28",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Social engineering",
+  "detail": "A social engineering campaign exposed a limited portion of customer data, about 1.6 million accounts per Have I Been Pwned.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "RingCentral",
+  "hibp_accounts": 1596490,
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "dfe",
@@ -371,7 +594,10 @@
   "source_name": "One Compliance",
   "source_url": "https://www.onecompliance.co.uk/post/major-uk-cyber-attacks-and-data-breaches-in-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "dgfip",
@@ -388,7 +614,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "boston-scientific",
@@ -405,7 +634,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "atf",
@@ -422,7 +654,30 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
+ },
+ {
+  "id": "carhartt",
+  "org": "Carhartt",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Retail",
+  "size": "Large",
+  "date": "2026-08-27",
+  "status": "Suspected",
+  "type": "Data breach",
+  "method": "Extortion group claim",
+  "detail": "A 50 GB archive was published after a ShinyHunters claim, about 12.9 million accounts per Have I Been Pwned. Not confirmed by the company.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "Carhartt",
+  "hibp_accounts": 12933413,
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "manchester-airports-group",
@@ -439,7 +694,30 @@
   "source_name": "Yahoo News UK",
   "source_url": "https://uk.news.yahoo.com/uk-cyber-attacks-companies-targeted-184444218.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "Manchester Airports Group",
+  "hibp_accounts": 8849657,
+  "data_exposed": "Browser user agent details; Email addresses; Geographic locations; IP addresses; Names; Phone numbers; Purchases; Vehicle registration plates"
+ },
+ {
+  "id": "mckesson",
+  "org": "McKesson",
+  "country": "United States",
+  "uk": "No",
+  "sector": "Healthcare",
+  "size": "Enterprise",
+  "date": "2026-08-28",
+  "status": "Confirmed",
+  "type": "Data breach",
+  "method": "Not disclosed",
+  "detail": "Unauthorised access and data exfiltration through third-party applications, disclosed in a regulatory filing. No company count.",
+  "source_name": "Invadel",
+  "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
+  "confidence": "Two or more sources",
+  "checked": "2026-12-19",
+  "hibp_name": "McKesson",
+  "hibp_accounts": 6404340,
+  "data_exposed": "Dates of birth; Email addresses; Employers; Genders; Names; Personal health data; Phone numbers; Physical addresses"
  },
  {
   "id": "dyfed-powys-police",
@@ -456,7 +734,10 @@
   "source_name": "Yahoo News UK",
   "source_url": "https://uk.news.yahoo.com/uk-cyber-attacks-companies-targeted-184444218.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "park24",
@@ -473,7 +754,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "idscan",
@@ -490,7 +774,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "drivewealth",
@@ -507,7 +794,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "mathspace",
@@ -524,7 +814,10 @@
   "source_name": "Man of Many",
   "source_url": "https://manofmany.com/tech/australian-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "asos",
@@ -541,7 +834,10 @@
   "source_name": "Yahoo News UK",
   "source_url": "https://uk.news.yahoo.com/uk-cyber-attacks-companies-targeted-184444218.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "tfg-london",
@@ -558,7 +854,10 @@
   "source_name": "Yahoo News UK",
   "source_url": "https://uk.news.yahoo.com/uk-cyber-attacks-companies-targeted-184444218.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "binance",
@@ -575,7 +874,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "next",
@@ -592,7 +894,10 @@
   "source_name": "Yahoo News UK",
   "source_url": "https://uk.news.yahoo.com/uk-cyber-attacks-companies-targeted-184444218.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "arara",
@@ -609,7 +914,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "nitori",
@@ -626,7 +934,10 @@
   "source_name": "Invadel",
   "source_url": "https://invadel.com/blog/biggest-data-breaches-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "dwp",
@@ -643,7 +954,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "college-board",
@@ -660,7 +974,10 @@
   "source_name": "Stingrai",
   "source_url": "https://www.stingrai.io/blog/recent-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "hyperjar",
@@ -677,7 +994,10 @@
   "source_name": "Zricks",
   "source_url": "https://www.zricks.uk/blog/uk-companies-hit-by-cyber-attacks-2026-how-they-got-in",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "monash-ivf",
@@ -694,7 +1014,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "doordash",
@@ -711,7 +1034,10 @@
   "source_name": "Man of Many",
   "source_url": "https://manofmany.com/tech/australian-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-19",
+  "hibp_name": "DoorDash2026",
+  "hibp_accounts": 273905108,
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
  },
  {
   "id": "woolworths-au",
@@ -728,7 +1054,10 @@
   "source_name": "ABC News",
   "source_url": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "principal-financial",
@@ -745,7 +1074,10 @@
   "source_name": "Yahoo Finance",
   "source_url": "https://finance.yahoo.com/technology/ai/articles/metlife-discloses-data-breach-cyber-140727291.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "avant",
@@ -762,7 +1094,10 @@
   "source_name": "Security Boulevard",
   "source_url": "https://securityboulevard.com/2026/12/top-10-breaches-of-the-week-18/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "australia-post",
@@ -779,7 +1114,10 @@
   "source_name": "ABC News",
   "source_url": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "hargreaves-lansdown",
@@ -796,7 +1134,10 @@
   "source_name": "Computing",
   "source_url": "https://www.computing.co.uk/news/2026/security/hargreaves-lansdown-confirms-cyberattack",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "national-australia-bank",
@@ -813,7 +1154,10 @@
   "source_name": "Man of Many",
   "source_url": "https://manofmany.com/tech/australian-cyber-attacks-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "nestle",
@@ -830,7 +1174,10 @@
   "source_name": "SecurityWeek",
   "source_url": "https://www.securityweek.com/category/data-breaches/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "travis-perkins",
@@ -847,7 +1194,10 @@
   "source_name": "Construction News",
   "source_url": "https://www.constructionnews.co.uk/supply-chain/travis-perkins-hit-by-cyber-incident-14-12-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "bunnings",
@@ -864,7 +1214,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "bq",
@@ -881,7 +1234,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "boots-online-doctor",
@@ -898,7 +1254,10 @@
   "source_name": "Nacionale",
   "source_url": "https://www.nacionale.com/en/articles/which-uk-companies-hit-by-cyber-attacks-december-2026-aj-bell-new-look-energy-boots",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "deloitte",
@@ -915,7 +1274,10 @@
   "source_name": "DuoCircle",
   "source_url": "https://www.duocircle.com/blog/cybersecurity-news-update-week-50-of-2026",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "gumtree",
@@ -932,7 +1294,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "jet2",
@@ -949,7 +1314,10 @@
   "source_name": "Insurance Business",
   "source_url": "https://www.insurancebusinessmag.com/uk/news/cyber/aj-bell-latest-uk-financial-platform-hit-by-suspected-cyberattack-601115.aspx",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "new-look",
@@ -966,7 +1334,10 @@
   "source_name": "Nacionale",
   "source_url": "https://www.nacionale.com/en/articles/which-uk-companies-hit-by-cyber-attacks-december-2026-aj-bell-new-look-energy-boots",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "premier-inn",
@@ -983,7 +1354,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "tesco-whoosh",
@@ -1000,7 +1374,10 @@
   "source_name": "Insurance Business",
   "source_url": "https://www.insurancebusinessmag.com/uk/news/cyber/tesco-customer-data-stolen-as-wave-of-uk-cyberattacks-intensifies-600846.aspx",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "ukaea",
@@ -1017,7 +1394,10 @@
   "source_name": "Security Boulevard",
   "source_url": "https://securityboulevard.com/2026/12/daily-ot-security-news-december-13-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "virgin-atlantic",
@@ -1034,7 +1414,10 @@
   "source_name": "Insurance Business",
   "source_url": "https://www.insurancebusinessmag.com/uk/news/cyber/aj-bell-latest-uk-financial-platform-hit-by-suspected-cyberattack-601115.aspx",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "wickes",
@@ -1051,7 +1434,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "wizz-air",
@@ -1068,7 +1454,10 @@
   "source_name": "SharkStriker",
   "source_url": "https://sharkstriker.com/blog/data-breaches-in-december-2026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "ryanair",
@@ -1085,7 +1474,10 @@
   "source_name": "GB News",
   "source_url": "https://www.gbnews.com/news/ryanair-confirms-data-breach-half-million-customers-targeted-cyber-attack",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "aj-bell",
@@ -1102,7 +1494,10 @@
   "source_name": "City AM",
   "source_url": "https://cityam.com/aj-bell-cyber-attack-hargreaves-lansdown",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "athene",
@@ -1119,7 +1514,10 @@
   "source_name": "Yahoo Finance",
   "source_url": "https://finance.yahoo.com/technology/ai/articles/metlife-discloses-data-breach-cyber-140727291.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "travelodge",
@@ -1136,7 +1534,10 @@
   "source_name": "Travel Weekly",
   "source_url": "https://travelweekly.co.uk/news/travelodge-warns-customers-about-cyber-security-incident",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "cds-superstores",
@@ -1153,7 +1554,10 @@
   "source_name": "ITV News",
   "source_url": "https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "metlife",
@@ -1170,7 +1574,10 @@
   "source_name": "TechCrunch",
   "source_url": "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "sainsburys",
@@ -1187,7 +1594,10 @@
   "source_name": "Industrial Cyber",
   "source_url": "https://industrialcyber.co/threat-landscape/sainsburys-data-breach-adds-to-uk-cyber-threat-concerns-as-government-warns-of-rising-state-backed-attacks/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "ann-summers",
@@ -1204,7 +1614,10 @@
   "source_name": "HuffPost UK",
   "source_url": "https://www.huffingtonpost.co.uk/entry/cyberattacks-uk-companies-full-list_uk_6b200810e4b0ae36ddebe9c2",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "redis",
@@ -1221,7 +1634,10 @@
   "source_name": "Redis",
   "source_url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "brown-thomas-arnotts",
@@ -1238,7 +1654,10 @@
   "source_name": "The Irish Times",
   "source_url": "https://irishtimes.com/ireland/2026/12/15/brown-thomas-and-arnotts-customer-details-potentially-stolen-in-data-breach/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "liverpool-fc",
@@ -1255,7 +1674,10 @@
   "source_name": "Deeside.com",
   "source_url": "https://www.deeside.com/liverpool-fc-and-lakeland-tell-customers-their-details-may-have-been-accessed/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "lakeland",
@@ -1272,7 +1694,10 @@
   "source_name": "Deeside.com",
   "source_url": "https://www.deeside.com/liverpool-fc-and-lakeland-tell-customers-their-details-may-have-been-accessed/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "connecticut-dol",
@@ -1289,7 +1714,10 @@
   "source_name": "Connecticut Department of Labor",
   "source_url": "https://portal.ct.gov/dol/communications/press-room/2026/ct-dept-of-labor-reemployct-cyberattack-update",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "allstate",
@@ -1306,7 +1734,10 @@
   "source_name": "US Securities and Exchange Commission",
   "source_url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "redsys",
@@ -1323,7 +1754,10 @@
   "source_name": "BleepingComputer",
   "source_url": "https://bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "orlen",
@@ -1340,7 +1774,10 @@
   "source_name": "The Record",
   "source_url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "legal-aid-nsw",
@@ -1357,7 +1794,10 @@
   "source_name": "Lawyers Weekly",
   "source_url": "https://www.lawyersweekly.com.au/corporate-counsel/45740-fears-of-worst-case-scenario-after-legal-aid-nsw-hack",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "labour-party",
@@ -1374,7 +1814,10 @@
   "source_name": "The Record",
   "source_url": "https://therecord.media/uk-labour-party-cyberattack",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "gatherwell",
@@ -1391,7 +1834,10 @@
   "source_name": "Jumbo Interactive ASX announcement (Listcorp)",
   "source_url": "https://www.listcorp.com/asx/jin/jumbo-interactive-limited/news/gatherwell-cyber-security-incident-3453611.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "wimbledon-aeltc",
@@ -1408,7 +1854,10 @@
   "source_name": "The Independent via Yahoo News UK",
   "source_url": "https://uk.news.yahoo.com/liverpool-fans-wimbledon-shop-customers-164959727.html",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "nobodys-child",
@@ -1425,7 +1874,10 @@
   "source_name": "Retail Technology Innovation Hub",
   "source_url": "https://retailtechinnovationhub.com/home/2026/12/17/nobodys-child-becomes-latest-uk-brand-to-be-hit-by-third-party-provider-related-data-breach",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "tauron",
@@ -1442,7 +1894,10 @@
   "source_name": "The Record",
   "source_url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "nova-scotia-government",
@@ -1459,7 +1914,10 @@
   "source_name": "Government of Nova Scotia",
   "source_url": "https://news.novascotia.ca/en/2026/12/17/government-responding-cyberattack",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  },
  {
   "id": "us-department-of-justice",
@@ -1476,6 +1934,9 @@
   "source_name": "Forbes",
   "source_url": "https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave/",
   "confidence": "Two or more sources",
-  "checked": "2026-12-18"
+  "checked": "2026-12-18",
+  "hibp_name": "",
+  "hibp_accounts": 0,
+  "data_exposed": ""
  }
 ]

@@ -56,6 +56,7 @@ td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top
 a{color:inherit}
 .notes{font-size:13px;color:var(--muted)}
 .notes p{margin:8px 0 0;max-width:80ch}
+.small{margin:10px 0 0;font-size:12px;color:var(--muted)}
 .fold-sum{cursor:pointer;padding:10px 14px;margin-bottom:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:18px;font-weight:600}
 .fold:not([open]) .fold-sum{margin-bottom:0}
 </style>
@@ -120,6 +121,7 @@ a{color:inherit}
     <div class="card"><h2>Incidents by industry</h2><div class="bars" id="c-sector"></div></div>
     <div class="card"><h2>How attackers got in, as reported</h2><div class="bars" id="c-method"></div></div>
     <div class="card"><h2>Disclosures by month</h2><div class="bars" id="c-day"></div></div>
+    <div class="card"><h2>What data was exposed</h2><div class="bars" id="c-data"></div><p class="small" id="s-data"></p></div>
   </section>
   </details>
 
@@ -138,6 +140,7 @@ a{color:inherit}
     <p>Scope: publicly reported cyber incidents worldwide. The Region filter narrows the page to incidents that affect UK customers or UK operations, wherever the organisation is based. One row per organisation; brands under one owner are grouped.</p>
     <p>Every incident shown here was found in at least two independent reports or in the organisation's own notice, and links to one of them.</p>
     <p>Confirmed means the organisation itself has acknowledged an incident. Suspected means disruption or a claim has been reported but the organisation has not confirmed a breach.</p>
+    <p>Where an incident is listed by <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a>, its verified account count and the types of data exposed are shown. That count is of accounts in the leaked data and can differ from the number of people an organisation reports.</p>
     <p>Size bands are approximate, based on headcount, and are not taken from the linked sources.</p>
     <p>This is a selection of the larger, widely reported incidents of 2026, not a complete record of every breach. Where only the month of disclosure is known, the row shows the month. If something here is wrong, the linked source is the authority.</p>
   </details>
@@ -169,6 +172,12 @@ function bars(id, items, fmt) {
     row.append(el('span', 'bar-l', fmt ? fmt(r.k) : r.k), t, el('span', 'bar-n', r.n));
     box.append(row);
   });
+}
+
+function detailCell(r) {
+  const td = el('td', null, r.detail);
+  if (r.data_exposed) td.append(el('div', 'small', 'Have I Been Pwned lists ' + Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts. Exposed: ' + String(r.data_exposed).split(';').map((x) => x.trim()).join(', ') + '.'));
+  return td;
 }
 
 function render() {
@@ -212,6 +221,11 @@ function render() {
   bars('c-sector', sectors);
   bars('c-method', methods);
   bars('c-day', days, day);
+  const tally = new Map(); let known = 0;
+  for (const r of rows) { const ts = String(r.data_exposed || '').split(';').map((x) => x.trim()).filter(Boolean); if (ts.length) known += 1; for (const t of ts) tally.set(t, (tally.get(t) || 0) + 1); }
+  bars('c-data', Array.from(tally, ([k, n]) => ({k, n})).sort((a, b) => b.n - a.n || a.k.localeCompare(b.k)).slice(0, 10));
+  const sd = $('s-data'); sd.replaceChildren('Known for ' + known + ' of the incidents shown. Data types and account counts from ');
+  const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, '.');
 
   const tb = $('rows'); tb.replaceChildren();
   if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
@@ -223,7 +237,7 @@ function render() {
     if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, r.source_name || 'Source'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
     else src.textContent = r.source_name || '';
     const ck = el('td', null, day(r.checked)); ck.style.whiteSpace = 'nowrap';
-    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), el('td', null, r.size), st, el('td', null, r.detail), src, ck);
+    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), el('td', null, r.size), st, detailCell(r), src, ck);
     tb.append(tr);
   }
 }
