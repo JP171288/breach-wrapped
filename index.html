@@ -47,7 +47,7 @@ h2{margin:0 0 12px;font-size:18px;font-weight:600}
 .bar-f{display:block;height:100%;border-radius:7px}
 .bar-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+table{border-collapse:collapse;width:100%;min-width:940px;font-size:13px}
 th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .org{font-weight:600}
@@ -129,7 +129,7 @@ a{color:inherit}
     <h2>Every incident, with its source</h2>
     <div class="scroll">
       <table>
-        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Size</th><th>Status</th><th>What happened</th><th>Source</th><th>Last checked</th></tr></thead>
+        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Size</th><th>Status</th><th>What happened</th><th>Data exposed</th><th>Source</th><th>Last checked</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -174,9 +174,10 @@ function bars(id, items, fmt) {
   });
 }
 
-function detailCell(r) {
-  const td = el('td', null, r.detail);
-  if (r.data_exposed) td.append(el('div', 'small', 'Have I Been Pwned lists ' + Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts. Exposed: ' + String(r.data_exposed).split(';').map((x) => x.trim()).join(', ') + '.'));
+function exposedCell(r) {
+  if (!r.data_exposed) { const td = el('td', null, 'Not listed'); td.style.color = 'var(--muted)'; return td; }
+  const td = el('td', null, String(r.data_exposed).split(';').map((x) => x.trim()).filter(Boolean).join(', '));
+  td.append(el('div', 'small', Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts, per Have I Been Pwned'));
   return td;
 }
 
@@ -228,7 +229,7 @@ function render() {
   const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, '.');
 
   const tb = $('rows'); tb.replaceChildren();
-  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
+  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 10; tr.append(td); tb.append(tr); }
   for (const r of rows) {
     const tr = el('tr');
     const d = el('td', null, day(r.date)); d.style.whiteSpace = 'nowrap';
@@ -237,7 +238,7 @@ function render() {
     if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, r.source_name || 'Source'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
     else src.textContent = r.source_name || '';
     const ck = el('td', null, day(r.checked)); ck.style.whiteSpace = 'nowrap';
-    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), el('td', null, r.size), st, detailCell(r), src, ck);
+    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), el('td', null, r.size), st, el('td', null, r.detail), exposedCell(r), src, ck);
     tb.append(tr);
   }
 }
