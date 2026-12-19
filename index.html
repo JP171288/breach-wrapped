@@ -55,6 +55,7 @@ h2{margin:0 0 12px;font-size:18px;font-weight:600}
 .fchips:empty{display:none}
 .fchip{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:0;background:#6c4cff;color:#fff;cursor:pointer}
 .more-rows{margin-top:12px}
+.about{margin:0 0 8px;max-width:80ch}
 .panel{border:2px solid #6c4cff}
 .cta{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#6c4cff;color:#fff;font-weight:600}
 .panel-head{display:flex;justify-content:space-between;align-items:start;gap:14px}
@@ -140,9 +141,6 @@ a{color:inherit}
         <option value="Small">Small (under 250)</option>
       </select>
     </label>
-    <label class="filter">Status
-      <select id="f-status"><option value="">Confirmed and suspected</option><option value="Confirmed">Confirmed only</option><option value="Suspected">Suspected only</option></select>
-    </label>
     </div>
     </details>
     <button type="button" class="reset" id="reset">Clear filters</button>
@@ -214,11 +212,17 @@ a{color:inherit}
     <button type="button" class="reset more-rows" id="more-rows" hidden>Show 25 more</button>
   </section>
 
+  <section class="card">
+    <h2>About the data</h2>
+    <p class="about">This page uses publicly available information only: organisations' own statements, regulatory filings and published news reports, each linked from its entry. Only incidents the organisation itself has confirmed are listed. Claims by attackers, unexplained outages and speculation are left off.</p>
+    <p class="about">Account counts and some data types come from <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a> where it lists the breach.</p>
+  </section>
+
   <details class="notes">
     <summary>What counts, and how to read status and size</summary>
     <p>Scope: publicly reported cyber incidents worldwide. The Region filter narrows the page to incidents that affect UK customers or UK operations, wherever the organisation is based. One row per organisation; brands under one owner are grouped.</p>
     <p>Every incident shown here was found in at least two independent reports or in the organisation's own notice, and links to one of them.</p>
-    <p>Confirmed means the organisation itself has acknowledged an incident. Suspected means disruption or a claim has been reported but the organisation has not confirmed a breach.</p>
+    <p>Only incidents the organisation itself has confirmed are listed. Claims by attackers, unexplained outages and speculation are left off until the organisation confirms.</p>
     <p>Where an incident is listed by <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a>, its verified account count and the types of data exposed are shown. For other incidents, data exposed comes from the linked public report or the organisation's own statement. That count is of accounts in the leaked data and can differ from the number of people an organisation reports.</p>
     <p>Size bands are approximate, based on headcount, and are not taken from the linked sources.</p>
     <p>This is a selection of the larger, widely reported incidents of 2026, not a complete record of every breach. Where only the month of disclosure is known, the row shows the month. If something here is wrong, the linked source is the authority.</p>
@@ -236,7 +240,7 @@ let shown = 25;
 let sortKey = 'date';
 let sortDir = -1;
 const SENSITIVE = new Set(['Passwords', 'National Insurance numbers', 'Social Security numbers', 'Passport numbers', 'Driving licences', "Driver's licenses", 'Government issued IDs', 'Partial government issued IDs', 'Payment card data', 'Partial credit card data', 'Bank account numbers', 'Health data', 'Personal health data', 'Health insurance information', 'Biometric data', 'Financial information', 'Tax records']);
-const FILTERS = [['q', 'q', 'Search'], ['uk', 'f-uk', 'Region'], ['month', 'f-month', 'Period'], ['sector', 'f-sector', 'Industry'], ['size', 'f-size', 'Size'], ['status', 'f-status', 'Status']];
+const FILTERS = [['q', 'q', 'Search'], ['uk', 'f-uk', 'Region'], ['month', 'f-month', 'Period'], ['sector', 'f-sector', 'Industry'], ['size', 'f-size', 'Size']];
 
 function count(rows, key) {
   const m = new Map();
@@ -289,7 +293,7 @@ function exposedCell(r) {
 }
 
 function render() {
-  const f = {q: $('q').value.trim().toLowerCase(), month: $('f-month').value, uk: $('f-uk').value, sector: $('f-sector').value, size: $('f-size').value, status: $('f-status').value};
+  const f = {q: $('q').value.trim().toLowerCase(), month: $('f-month').value, uk: $('f-uk').value, sector: $('f-sector').value, size: $('f-size').value, status: ''};
   const rows = all.filter((r) => (!f.uk || r.uk === f.uk) && (!f.q || String(r.org).toLowerCase().includes(f.q)) && (!f.month || String(r.date).startsWith(f.month)) && (!f.sector || r.sector === f.sector) && (!f.size || r.size === f.size) && (!f.status || r.status === f.status))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : String(a.org).localeCompare(String(b.org))));
   const total = rows.length;
@@ -304,7 +308,7 @@ function render() {
 
   $('take').textContent = total + ' publicly reported incidents match your filters, each backed by two or more independent sources.';
   $('v-total').textContent = total;
-  $('s-total').textContent = total ? confirmed + ' confirmed, ' + (total - confirmed) + ' suspected. Disclosed ' + day(dates[0]) + ' to ' + day(dates[dates.length - 1]) + '.' : '';
+  $('s-total').textContent = total ? 'Every one confirmed by the organisation. Disclosed ' + day(dates[0]) + ' to ' + day(dates[dates.length - 1]) + '.' : '';
   $('v-tp').textContent = total ? Math.round((100 * tp) / total) + '%' : '—';
   $('s-tp').textContent = tp + ' incidents came through a third-party supplier, not the organisation\u2019s own systems.';
   $('v-sector').textContent = sectors[0] ? sectors[0].k : '—';
@@ -395,12 +399,12 @@ fetch('incidents.json', {cache: 'no-store'})
     all = Array.isArray(data) ? data : [];
     const sel = $('f-sector');
     Array.from(new Set(all.map((r) => r.sector))).sort().forEach((s) => sel.append(new Option(s)));
-    ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => $(id).addEventListener('change', render));
+    ['f-month', 'f-uk', 'f-sector', 'f-size'].forEach((id) => $(id).addEventListener('change', render));
     $('more-rows').addEventListener('click', () => { shown += 25; render(); });
     $('p-close').addEventListener('click', () => { $('panel').hidden = true; });
     $('q').addEventListener('input', () => { shown = 25; render(); });
     document.querySelectorAll('.sortbtn').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.sort; if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === 'date' ? -1 : 1; } render(); }));
-    $('reset').addEventListener('click', () => { $('q').value = ''; shown = 25; ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => { $(id).value = ''; }); render(); });
+    $('reset').addEventListener('click', () => { $('q').value = ''; shown = 25; ['f-month', 'f-uk', 'f-sector', 'f-size'].forEach((id) => { $(id).value = ''; }); render(); });
     render();
   })
   .catch(() => { $('take').textContent = 'The incident list could not load. Try again shortly.'; });
