@@ -46,9 +46,17 @@ h2{margin:0 0 12px;font-size:18px;font-weight:600}
 .bar-t{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
 .bar-f{display:block;height:100%;border-radius:7px}
 .bar-n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
-.scroll{overflow-x:auto}
+.scroll{overflow:auto;max-height:72vh}
+.more{align-self:end}
+.more[open]{flex-basis:100%;order:5}
+.more-sum{cursor:pointer;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);display:inline-block}
+.more-body{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.fchips{flex-basis:100%;order:6;display:flex;flex-wrap:wrap;gap:6px}
+.fchips:empty{display:none}
+.fchip{font:inherit;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:0;background:#6c4cff;color:#fff;cursor:pointer}
+.more-rows{margin-top:12px}
 table{border-collapse:collapse;width:100%;min-width:940px;font-size:13px}
-th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+th{text-align:left;font-weight:600;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;z-index:1;background:var(--panel)}
 td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .org{font-weight:600}
 .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
@@ -85,6 +93,9 @@ a{color:inherit}
     <label class="filter">Industry
       <select id="f-sector"><option value="">All industries</option></select>
     </label>
+    <details class="more">
+    <summary class="more-sum">More filters</summary>
+    <div class="more-body">
     <label class="filter">Organisation size
       <select id="f-size">
         <option value="">All sizes</option>
@@ -97,7 +108,10 @@ a{color:inherit}
     <label class="filter">Status
       <select id="f-status"><option value="">Confirmed and suspected</option><option value="Confirmed">Confirmed only</option><option value="Suspected">Suspected only</option></select>
     </label>
+    </div>
+    </details>
     <button type="button" class="reset" id="reset">Clear filters</button>
+    <div class="fchips" id="chips"></div>
   </div>
 
   <section class="heroes">
@@ -127,12 +141,14 @@ a{color:inherit}
 
   <section class="card">
     <h2>Every incident, with its source</h2>
+    <p class="small" id="s-rows" style="margin:0 0 10px"></p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Status</th><th>What happened</th><th>Data exposed</th><th>Source</th><th>Last checked</th></tr></thead>
+        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Status</th><th>What happened</th><th>Data exposed</th><th>Source</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
+    <button type="button" class="reset more-rows" id="more-rows" hidden>Show 25 more</button>
   </section>
 
   <details class="notes">
@@ -153,6 +169,8 @@ const day = (s) => { const t = String(s || ''); const m = /^(\d{4})-(\d{2})-(\d{
 const TONES = ['#ff4f8b', '#c6f432', '#2fd3e6'];
 const BARS = ['#6c4cff', '#ff4f8b', '#ff8a3d', '#2fd3e6', '#7bb800', '#b05cff', '#e0457b', '#00a6a6'];
 let all = [];
+let shown = 25;
+const FILTERS = [['uk', 'f-uk', 'Region'], ['month', 'f-month', 'Period'], ['sector', 'f-sector', 'Industry'], ['size', 'f-size', 'Size'], ['status', 'f-status', 'Status']];
 
 function count(rows, key) {
   const m = new Map();
@@ -229,16 +247,27 @@ function render() {
   const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, ' where it lists the breach.');
 
   const tb = $('rows'); tb.replaceChildren();
-  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
-  for (const r of rows) {
+  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 8; tr.append(td); tb.append(tr); }
+  const checks = rows.map((r) => r.checked).filter(Boolean).sort();
+  $('s-rows').textContent = 'Showing ' + Math.min(shown, total) + ' of ' + total + ', newest first.' + (checks.length ? ' Rows last checked between ' + day(checks[0]) + ' and ' + day(checks[checks.length - 1]) + '.' : '');
+  $('more-rows').hidden = total <= shown;
+  const chips = $('chips'); chips.replaceChildren();
+  for (const [k, id, label] of FILTERS) {
+    const v = $(id).value;
+    if (!v) continue;
+    const b = el('button', 'fchip', label + ': ' + (k === 'uk' ? 'UK customers affected' : k === 'month' ? day(v) : v) + '  \u00d7');
+    b.type = 'button'; b.setAttribute('aria-label', 'Remove filter: ' + label);
+    b.addEventListener('click', () => { $(id).value = ''; render(); });
+    chips.append(b);
+  }
+  for (const r of rows.slice(0, shown)) {
     const tr = el('tr');
     const d = el('td', null, day(r.date)); d.style.whiteSpace = 'nowrap';
     const st = el('td'); st.append(el('span', 'pill ' + (r.status === 'Confirmed' ? 'pill-confirmed' : 'pill-suspected'), r.status));
     const src = el('td'); const url = String(r.source_url || '');
     if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, r.source_name || 'Source'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
     else src.textContent = r.source_name || '';
-    const ck = el('td', null, day(r.checked)); ck.style.whiteSpace = 'nowrap';
-    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), st, el('td', null, r.detail), exposedCell(r), src, ck);
+    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), st, el('td', null, r.detail), exposedCell(r), src);
     tb.append(tr);
   }
 }
@@ -250,6 +279,7 @@ fetch('incidents.json', {cache: 'no-store'})
     const sel = $('f-sector');
     Array.from(new Set(all.map((r) => r.sector))).sort().forEach((s) => sel.append(new Option(s)));
     ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => $(id).addEventListener('change', render));
+    $('more-rows').addEventListener('click', () => { shown += 25; render(); });
     $('reset').addEventListener('click', () => { ['f-month', 'f-uk', 'f-sector', 'f-size', 'f-status'].forEach((id) => { $(id).value = ''; }); render(); });
     render();
   })
