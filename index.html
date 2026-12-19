@@ -129,7 +129,7 @@ a{color:inherit}
     <h2>Every incident, with its source</h2>
     <div class="scroll">
       <table>
-        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Size</th><th>Status</th><th>What happened</th><th>Data exposed</th><th>Source</th><th>Last checked</th></tr></thead>
+        <thead><tr><th>Disclosed</th><th>Organisation</th><th>Based in</th><th>Industry</th><th>Status</th><th>What happened</th><th>Data exposed</th><th>Source</th><th>Last checked</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -229,7 +229,7 @@ function render() {
   const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, ' where it lists the breach.');
 
   const tb = $('rows'); tb.replaceChildren();
-  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 10; tr.append(td); tb.append(tr); }
+  if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 9; tr.append(td); tb.append(tr); }
   for (const r of rows) {
     const tr = el('tr');
     const d = el('td', null, day(r.date)); d.style.whiteSpace = 'nowrap';
@@ -238,7 +238,7 @@ function render() {
     if (url.startsWith('https://') || url.startsWith('http://')) { const a = el('a', null, r.source_name || 'Source'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); }
     else src.textContent = r.source_name || '';
     const ck = el('td', null, day(r.checked)); ck.style.whiteSpace = 'nowrap';
-    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), el('td', null, r.size), st, el('td', null, r.detail), exposedCell(r), src, ck);
+    tr.append(d, el('td', 'org', r.org), el('td', null, r.country), el('td', null, r.sector), st, el('td', null, r.detail), exposedCell(r), src, ck);
     tb.append(tr);
   }
 }
