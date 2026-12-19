@@ -115,7 +115,7 @@ a{color:inherit}
 
   <div class="filters">
     <label class="filter">Region
-      <select id="f-uk"><option value="">Worldwide</option><option value="Yes">UK customers affected</option></select>
+      <select id="f-uk"><option value="">Worldwide</option><option value="Yes">UK customers affected</option><option value="UK">Based in the UK</option><option value="US">Based in the US</option><option value="EMEA">Based in EMEA (outside the UK)</option><option value="APAC">Based in Asia Pacific</option><option value="AMER">Based in the Americas (outside the US)</option></select>
     </label>
     <label class="filter">Period
       <select id="f-month">
@@ -235,6 +235,18 @@ const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov
 const day = (s) => { const t = String(s || ''); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t); if (m) return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1]; return t.length === 7 ? (MONTHS[Number(t.slice(5, 7)) - 1] || t) + ' ' + t.slice(0, 4) : t; };
 const TONES = ['#ff4f8b', '#c6f432', '#2fd3e6'];
 const BARS = ['#6c4cff', '#ff4f8b', '#ff8a3d', '#2fd3e6', '#7bb800', '#b05cff', '#e0457b', '#00a6a6'];
+const REGION_APAC = new Set(['Australia', 'Japan', 'Taiwan', 'Singapore', 'South Korea', 'India', 'China', 'Hong Kong', 'New Zealand', 'Indonesia', 'Malaysia', 'Thailand', 'Vietnam', 'Philippines', 'Pakistan', 'Bangladesh', 'Sri Lanka']);
+const REGION_AMER = new Set(['Canada', 'Mexico', 'Brazil', 'Argentina', 'Chile', 'Colombia', 'Peru']);
+const REGION_EMEA = new Set(['France', 'Netherlands', 'Poland', 'Spain', 'Denmark', 'Switzerland', 'Ireland', 'Germany', 'South Africa', 'Czech Republic', 'Iceland', 'Hungary', 'Italy', 'Sweden', 'Norway', 'Finland', 'Belgium', 'Austria', 'Portugal', 'Greece', 'Luxembourg', 'Romania', 'Bulgaria', 'Croatia', 'Estonia', 'Latvia', 'Lithuania', 'Slovakia', 'Slovenia', 'Ukraine', 'Russia', 'Turkey', 'Israel', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Egypt', 'Nigeria', 'Kenya', 'Morocco']);
+const REGION_LABEL = {Yes: 'UK customers affected', UK: 'Based in the UK', US: 'Based in the US', EMEA: 'Based in EMEA (outside the UK)', APAC: 'Based in Asia Pacific', AMER: 'Based in the Americas (outside the US)'};
+function regionOf(country) {
+  if (country === 'United Kingdom') return 'UK';
+  if (country === 'United States') return 'US';
+  if (REGION_APAC.has(country)) return 'APAC';
+  if (REGION_AMER.has(country)) return 'AMER';
+  if (REGION_EMEA.has(country)) return 'EMEA';
+  return 'Other';
+}
 let all = [];
 let shown = 25;
 let sortKey = 'date';
@@ -294,7 +306,7 @@ function exposedCell(r) {
 
 function render() {
   const f = {q: $('q').value.trim().toLowerCase(), month: $('f-month').value, uk: $('f-uk').value, sector: $('f-sector').value, size: $('f-size').value, status: ''};
-  const rows = all.filter((r) => (!f.uk || r.uk === f.uk) && (!f.q || String(r.org).toLowerCase().includes(f.q)) && (!f.month || String(r.date).startsWith(f.month)) && (!f.sector || r.sector === f.sector) && (!f.size || r.size === f.size) && (!f.status || r.status === f.status))
+  const rows = all.filter((r) => (!f.uk || (f.uk === 'Yes' ? r.uk === 'Yes' : regionOf(r.country) === f.uk)) && (!f.q || String(r.org).toLowerCase().includes(f.q)) && (!f.month || String(r.date).startsWith(f.month)) && (!f.sector || r.sector === f.sector) && (!f.size || r.size === f.size) && (!f.status || r.status === f.status))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : String(a.org).localeCompare(String(b.org))));
   const total = rows.length;
   const confirmed = rows.filter((r) => r.status === 'Confirmed').length;
@@ -347,7 +359,7 @@ function render() {
   for (const [k, id, label] of FILTERS) {
     const v = $(id).value.trim();
     if (!v) continue;
-    const b = el('button', 'fchip', label + ': ' + (k === 'uk' ? 'UK customers affected' : k === 'month' ? day(v) : v) + '  \u00d7');
+    const b = el('button', 'fchip', label + ': ' + (k === 'uk' ? (REGION_LABEL[v] || v) : k === 'month' ? day(v) : v) + '  \u00d7');
     b.type = 'button'; b.setAttribute('aria-label', 'Remove filter: ' + label);
     b.addEventListener('click', () => { $(id).value = ''; render(); });
     chips.append(b);
