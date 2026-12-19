@@ -17,7 +17,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "betterment",
@@ -37,7 +38,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Betterment",
   "hibp_accounts": 1435174,
-  "data_exposed": "Dates of birth; Device information; Email addresses; Employers; Geographic locations; Job titles; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Dates of birth; Device information; Email addresses; Employers; Geographic locations; Job titles; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "under-armour",
@@ -57,7 +59,8 @@
   "checked": "2026-12-19",
   "hibp_name": "UnderArmour",
   "hibp_accounts": 72742892,
-  "data_exposed": "Dates of birth; Email addresses; Genders; Geographic locations; Names; Purchases"
+  "data_exposed": "Dates of birth; Email addresses; Genders; Geographic locations; Names; Purchases",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "panera-bread",
@@ -77,7 +80,8 @@
   "checked": "2026-12-19",
   "hibp_name": "PaneraBread",
   "hibp_accounts": 5112502,
-  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "trizetto",
@@ -97,7 +101,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Social Security numbers",
+  "data_source": "Public reports"
  },
  {
   "id": "odido",
@@ -117,7 +122,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Odido",
   "hibp_accounts": 6077025,
-  "data_exposed": "Bank account numbers; Customer service records; Dates of birth; Driver's licenses; Email addresses; Genders; Government issued IDs; Names; Passport numbers; Phone numbers; Physical addresses"
+  "data_exposed": "Bank account numbers; Customer service records; Dates of birth; Driver's licenses; Email addresses; Genders; Government issued IDs; Names; Passport numbers; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "figure",
@@ -137,7 +143,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Figure",
   "hibp_accounts": 967178,
-  "data_exposed": "Dates of birth; Email addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Dates of birth; Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "stryker",
@@ -157,7 +164,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "companies-house",
@@ -177,7 +185,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "aura",
@@ -197,7 +206,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Aura",
   "hibp_accounts": 903080,
-  "data_exposed": "Customer service records; Email addresses; IP addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Customer service records; Email addresses; IP addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "medtronic",
@@ -217,7 +227,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "mcgraw-hill",
@@ -237,7 +248,8 @@
   "checked": "2026-12-19",
   "hibp_name": "McGraw Hill",
   "hibp_accounts": 13500136,
-  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "france-titres",
@@ -257,7 +269,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Dates of birth; Email addresses; Names",
+  "data_source": "Public reports"
  },
  {
   "id": "adt",
@@ -277,7 +290,8 @@
   "checked": "2026-12-19",
   "hibp_name": "ADT",
   "hibp_accounts": 5488888,
-  "data_exposed": "Dates of birth; Email addresses; Names; Partial government issued IDs; Phone numbers; Physical addresses"
+  "data_exposed": "Dates of birth; Email addresses; Names; Partial government issued IDs; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "west-pharmaceutical",
@@ -297,7 +311,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "instructure-canvas",
@@ -317,7 +332,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Academic records; Email addresses; Names",
+  "data_source": "Public reports"
  },
  {
   "id": "charter-communications",
@@ -337,7 +353,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Charter",
   "hibp_accounts": 4851517,
-  "data_exposed": "Email addresses; Job titles; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Email addresses; Job titles; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "carnival",
@@ -357,7 +374,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Carnival",
   "hibp_accounts": 7531359,
-  "data_exposed": "Dates of birth; Email addresses; Genders; Geographic locations; Loyalty program details; Names; Salutations"
+  "data_exposed": "Dates of birth; Email addresses; Genders; Geographic locations; Loyalty program details; Names; Salutations",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "kddi",
@@ -377,7 +395,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Passwords",
+  "data_source": "Public reports"
  },
  {
   "id": "klue",
@@ -397,7 +416,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "kyushu-electric",
@@ -417,7 +437,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "texas-parks-wildlife",
@@ -437,7 +458,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "dentaquest",
@@ -457,7 +479,8 @@
   "checked": "2026-12-19",
   "hibp_name": "DentaQuest",
   "hibp_accounts": 2553599,
-  "data_exposed": "Dates of birth; Email addresses; Genders; Government issued IDs; Health insurance information; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Dates of birth; Email addresses; Genders; Government issued IDs; Health insurance information; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "university-of-nottingham",
@@ -477,7 +500,8 @@
   "checked": "2026-12-19",
   "hibp_name": "UniversityOfNottingham",
   "hibp_accounts": 454635,
-  "data_exposed": "Academic records; Citizenship statuses; Dates of birth; Disabilities; Email addresses; Ethnicities; Genders; IP addresses; Names; Passport numbers; Phone numbers; Physical addresses; Purchases; Salutations; Usernames"
+  "data_exposed": "Academic records; Citizenship statuses; Dates of birth; Disabilities; Email addresses; Ethnicities; Genders; IP addresses; Names; Passport numbers; Phone numbers; Physical addresses; Purchases; Salutations; Usernames",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "aesto-health",
@@ -497,7 +521,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Health data; Social Security numbers",
+  "data_source": "Public reports"
  },
  {
   "id": "chick-fil-a",
@@ -517,7 +542,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "suno",
@@ -537,7 +563,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Suno",
   "hibp_accounts": 55282226,
-  "data_exposed": "Email addresses; Names; Partial credit card data; Phone numbers; Physical addresses; Purchases"
+  "data_exposed": "Email addresses; Names; Partial credit card data; Phone numbers; Physical addresses; Purchases",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "assuranceamerica",
@@ -557,7 +584,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "ringcentral",
@@ -577,7 +605,8 @@
   "checked": "2026-12-19",
   "hibp_name": "RingCentral",
   "hibp_accounts": 1596490,
-  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "dfe",
@@ -597,7 +626,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "dgfip",
@@ -617,7 +647,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Tax records",
+  "data_source": "Public reports"
  },
  {
   "id": "boston-scientific",
@@ -637,7 +668,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "atf",
@@ -657,7 +689,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "carhartt",
@@ -677,7 +710,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Carhartt",
   "hibp_accounts": 12933413,
-  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "manchester-airports-group",
@@ -697,7 +731,8 @@
   "checked": "2026-12-19",
   "hibp_name": "Manchester Airports Group",
   "hibp_accounts": 8849657,
-  "data_exposed": "Browser user agent details; Email addresses; Geographic locations; IP addresses; Names; Phone numbers; Purchases; Vehicle registration plates"
+  "data_exposed": "Browser user agent details; Email addresses; Geographic locations; IP addresses; Names; Phone numbers; Purchases; Vehicle registration plates",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "mckesson",
@@ -717,7 +752,8 @@
   "checked": "2026-12-19",
   "hibp_name": "McKesson",
   "hibp_accounts": 6404340,
-  "data_exposed": "Dates of birth; Email addresses; Employers; Genders; Names; Personal health data; Phone numbers; Physical addresses"
+  "data_exposed": "Dates of birth; Email addresses; Employers; Genders; Names; Personal health data; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "dyfed-powys-police",
@@ -737,7 +773,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "park24",
@@ -757,7 +794,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Driving licences; Passwords; Physical addresses",
+  "data_source": "Public reports"
  },
  {
   "id": "idscan",
@@ -777,7 +815,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Driving licences; Government issued IDs; Names",
+  "data_source": "Public reports"
  },
  {
   "id": "drivewealth",
@@ -797,7 +836,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "mathspace",
@@ -817,7 +857,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "asos",
@@ -837,7 +878,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Contact details; Names",
+  "data_source": "Public reports"
  },
  {
   "id": "tfg-london",
@@ -857,7 +899,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "binance",
@@ -877,7 +920,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "next",
@@ -897,7 +941,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "arara",
@@ -917,7 +962,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses",
+  "data_source": "Public reports"
  },
  {
   "id": "nitori",
@@ -937,7 +983,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Dates of birth; Names; Physical addresses",
+  "data_source": "Public reports"
  },
  {
   "id": "dwp",
@@ -957,7 +1004,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "college-board",
@@ -977,7 +1025,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "hyperjar",
@@ -997,7 +1046,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Payment card data",
+  "data_source": "Public reports"
  },
  {
   "id": "monash-ivf",
@@ -1017,7 +1067,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Contact details; Dates of birth; Financial information; Government issued IDs; Health data; Names",
+  "data_source": "Public reports"
  },
  {
   "id": "doordash",
@@ -1037,7 +1088,8 @@
   "checked": "2026-12-19",
   "hibp_name": "DoorDash2026",
   "hibp_accounts": 273905108,
-  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses"
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Have I Been Pwned"
  },
  {
   "id": "woolworths-au",
@@ -1057,7 +1109,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "principal-financial",
@@ -1077,7 +1130,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "avant",
@@ -1097,7 +1151,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "australia-post",
@@ -1117,7 +1172,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Contact details; Names; Physical addresses",
+  "data_source": "Public reports"
  },
  {
   "id": "hargreaves-lansdown",
@@ -1137,7 +1193,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Dates of birth; Financial information; Names; National Insurance numbers",
+  "data_source": "Public reports"
  },
  {
   "id": "national-australia-bank",
@@ -1157,7 +1214,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "nestle",
@@ -1177,7 +1235,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "travis-perkins",
@@ -1197,7 +1256,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "bunnings",
@@ -1217,7 +1277,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Phone numbers",
+  "data_source": "Public reports"
  },
  {
   "id": "bq",
@@ -1237,7 +1298,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "boots-online-doctor",
@@ -1257,7 +1319,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "deloitte",
@@ -1277,7 +1340,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Employee data",
+  "data_source": "Public reports"
  },
  {
   "id": "gumtree",
@@ -1297,7 +1361,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Financial information; Passwords",
+  "data_source": "Public reports"
  },
  {
   "id": "jet2",
@@ -1317,7 +1382,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "new-look",
@@ -1337,7 +1403,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "premier-inn",
@@ -1357,7 +1424,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Booking details; Email addresses; Names; Phone numbers",
+  "data_source": "Public reports"
  },
  {
   "id": "tesco-whoosh",
@@ -1377,7 +1445,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "ukaea",
@@ -1397,7 +1466,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "virgin-atlantic",
@@ -1417,7 +1487,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "wickes",
@@ -1437,7 +1508,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "wizz-air",
@@ -1457,7 +1529,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Passwords",
+  "data_source": "Public reports"
  },
  {
   "id": "ryanair",
@@ -1477,7 +1550,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Booking details; Contact details; Names",
+  "data_source": "Public reports"
  },
  {
   "id": "aj-bell",
@@ -1497,7 +1571,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "athene",
@@ -1517,7 +1592,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "travelodge",
@@ -1537,7 +1613,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Booking details; Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Public reports"
  },
  {
   "id": "cds-superstores",
@@ -1557,7 +1634,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses; Purchases",
+  "data_source": "Public reports"
  },
  {
   "id": "metlife",
@@ -1577,7 +1655,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "sainsburys",
@@ -1597,7 +1676,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses",
+  "data_source": "Public reports"
  },
  {
   "id": "ann-summers",
@@ -1617,7 +1697,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "redis",
@@ -1637,7 +1718,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "brown-thomas-arnotts",
@@ -1657,7 +1739,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Purchases",
+  "data_source": "Public reports"
  },
  {
   "id": "liverpool-fc",
@@ -1677,7 +1760,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses; Purchases",
+  "data_source": "Public reports"
  },
  {
   "id": "lakeland",
@@ -1697,7 +1781,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses; Purchases",
+  "data_source": "Public reports"
  },
  {
   "id": "connecticut-dol",
@@ -1717,7 +1802,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "allstate",
@@ -1737,7 +1823,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "redsys",
@@ -1757,7 +1844,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "orlen",
@@ -1777,7 +1865,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "legal-aid-nsw",
@@ -1797,7 +1886,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "labour-party",
@@ -1817,7 +1907,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "gatherwell",
@@ -1837,7 +1928,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "wimbledon-aeltc",
@@ -1857,7 +1949,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "nobodys-child",
@@ -1877,7 +1970,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Email addresses; Names; Phone numbers; Physical addresses; Purchases",
+  "data_source": "Public reports"
  },
  {
   "id": "tauron",
@@ -1897,7 +1991,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "nova-scotia-government",
@@ -1917,7 +2012,8 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "",
+  "data_source": ""
  },
  {
   "id": "us-department-of-justice",
@@ -1937,6 +2033,7 @@
   "checked": "2026-12-18",
   "hibp_name": "",
   "hibp_accounts": 0,
-  "data_exposed": ""
+  "data_exposed": "Phone numbers",
+  "data_source": "Public reports"
  }
 ]

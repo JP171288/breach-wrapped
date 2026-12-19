@@ -140,7 +140,7 @@ a{color:inherit}
     <p>Scope: publicly reported cyber incidents worldwide. The Region filter narrows the page to incidents that affect UK customers or UK operations, wherever the organisation is based. One row per organisation; brands under one owner are grouped.</p>
     <p>Every incident shown here was found in at least two independent reports or in the organisation's own notice, and links to one of them.</p>
     <p>Confirmed means the organisation itself has acknowledged an incident. Suspected means disruption or a claim has been reported but the organisation has not confirmed a breach.</p>
-    <p>Where an incident is listed by <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a>, its verified account count and the types of data exposed are shown. That count is of accounts in the leaked data and can differ from the number of people an organisation reports.</p>
+    <p>Where an incident is listed by <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a>, its verified account count and the types of data exposed are shown. For other incidents, data exposed comes from the linked public report or the organisation's own statement. That count is of accounts in the leaked data and can differ from the number of people an organisation reports.</p>
     <p>Size bands are approximate, based on headcount, and are not taken from the linked sources.</p>
     <p>This is a selection of the larger, widely reported incidents of 2026, not a complete record of every breach. Where only the month of disclosure is known, the row shows the month. If something here is wrong, the linked source is the authority.</p>
   </details>
@@ -175,9 +175,9 @@ function bars(id, items, fmt) {
 }
 
 function exposedCell(r) {
-  if (!r.data_exposed) { const td = el('td', null, 'Not listed'); td.style.color = 'var(--muted)'; return td; }
+  if (!r.data_exposed) { const td = el('td', null, 'Not stated publicly'); td.style.color = 'var(--muted)'; return td; }
   const td = el('td', null, String(r.data_exposed).split(';').map((x) => x.trim()).filter(Boolean).join(', '));
-  td.append(el('div', 'small', Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts, per Have I Been Pwned'));
+  td.append(el('div', 'small', r.hibp_name ? Number(r.hibp_accounts || 0).toLocaleString('en-GB') + ' accounts, per Have I Been Pwned' : 'Source: public reports'));
   return td;
 }
 
@@ -225,8 +225,8 @@ function render() {
   const tally = new Map(); let known = 0;
   for (const r of rows) { const ts = String(r.data_exposed || '').split(';').map((x) => x.trim()).filter(Boolean); if (ts.length) known += 1; for (const t of ts) tally.set(t, (tally.get(t) || 0) + 1); }
   bars('c-data', Array.from(tally, ([k, n]) => ({k, n})).sort((a, b) => b.n - a.n || a.k.localeCompare(b.k)).slice(0, 10));
-  const sd = $('s-data'); sd.replaceChildren('Known for ' + known + ' of the incidents shown. Data types and account counts from ');
-  const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, '.');
+  const sd = $('s-data'); sd.replaceChildren('Known for ' + known + ' of the incidents shown. From public reports, and from ');
+  const ha = el('a', null, 'Have I Been Pwned'); ha.href = 'https://haveibeenpwned.com'; ha.target = '_blank'; ha.rel = 'noopener'; sd.append(ha, ' where it lists the breach.');
 
   const tb = $('rows'); tb.replaceChildren();
   if (!rows.length) { const tr = el('tr'); const td = el('td', null, 'No incidents match these filters.'); td.colSpan = 10; tr.append(td); tb.append(tr); }
